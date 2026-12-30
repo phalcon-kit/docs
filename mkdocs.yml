@@ -223,6 +223,7 @@ nav:
       - App Layout: guides/migrations/app-2.md
       - App 4: guides/migrations/app-4.md
       - Core 4.2: guides/migrations/core-4-2.md
+      - Phalcon 5.25: guides/migrations/phalcon-5-25.md
   - API Reference:
       - Home: api/Home.md
       - \:
