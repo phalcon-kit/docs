@@ -21,11 +21,11 @@ Detect common encodings, convert safely to UTF-8, and strip invalid text.
 
 **Parameters:**
 
-| Parameter           | Type       | Description                                                         |
-|---------------------|------------|---------------------------------------------------------------------|
-| `$string`           | **string** | Input text.                                                         |
-| `$invalidUtf8Regex` | **string** | Multibyte regex used to remove invalid
-characters after conversion. |
+| Parameter           | Type       | Description                                                                          |
+|---------------------|------------|--------------------------------------------------------------------------------------|
+| `$string`           | **string** | Input text.                                                                          |
+| `$invalidUtf8Regex` | **string** | PCRE pattern without delimiters, used to
+remove invalid characters after conversion. |
 
 **Return Value:**
 

@@ -21,12 +21,12 @@ public __invoke(string $string, string $nonPrintableRegex = '[[:cntrl:]' . \Phal
 
 **Parameters:**
 
-| Parameter            | Type       | Description                                    |
-|----------------------|------------|------------------------------------------------|
-| `$string`            | **string** | Input text.                                    |
-| `$nonPrintableRegex` | **string** | Multibyte regex passed to
-`mb_ereg_replace()`. |
-| `$replacement`       | **string** | Replacement text for matched characters.       |
+| Parameter            | Type       | Description                                                                  |
+|----------------------|------------|------------------------------------------------------------------------------|
+| `$string`            | **string** | Input text.                                                                  |
+| `$nonPrintableRegex` | **string** | PCRE pattern without delimiters.                                             |
+| `$replacement`       | **string** | Replacement text for matched characters. `\0`
+to `\9` insert matched groups. |
 
 **Return Value:**
 

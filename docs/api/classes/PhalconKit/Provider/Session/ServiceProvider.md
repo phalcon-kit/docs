@@ -50,7 +50,7 @@ public register(\PhalconKit\Di\DiInterface $di): void
 Adapter classes using Phalcon's stream/noop constructor are instantiated
 directly. Other adapters are created with a storage adapter factory and
 must implement `SessionHandlerInterface` before being attached to the
-manager.
+manager. PHP 8.6 also expects `create_sid()` and `validateId()`.
 
 **Parameters:**
 
