@@ -3838,7 +3838,7 @@ public fireEventCancel(string $eventName): bool
 ### ensureTraversableResultset
 
 ```php
-private static ensureTraversableResultset(\Phalcon\Mvc\Model\ResultsetInterface $resultset): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable
+private static ensureTraversableResultset(\Phalcon\Mvc\Model\ResultsetInterface $resultset): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable<mixed,mixed>
 ```
 
 * This method is **static**.
@@ -4364,6 +4364,8 @@ Total row count reported by the database.
 When the default DI, models manager, or database
 service cannot be resolved through the PhalconKit DI contract.
 - [`ServiceException`](../../Exception/ServiceException.md)
+When the database returns no result object.
+- [`RuntimeException`](../../Exception/RuntimeException.md)
 
 ***
 

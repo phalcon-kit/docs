@@ -22,7 +22,7 @@ public fireEventCancel(string $eventName): bool
 ### ensureTraversableResultset
 
 ```php
-private static ensureTraversableResultset(\Phalcon\Mvc\Model\ResultsetInterface $resultset): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable
+private static ensureTraversableResultset(\Phalcon\Mvc\Model\ResultsetInterface $resultset): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable<mixed,mixed>
 ```
 
 * This method is **static**.
@@ -38,7 +38,7 @@ private static ensureTraversableResultset(\Phalcon\Mvc\Model\ResultsetInterface 
 Retrieves records from the database that match the specified conditions.
 
 ```php
-public static find(mixed $parameters = null): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable
+public static find(mixed $parameters = null): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable<mixed,mixed>
 ```
 
 * This method is **static**.

@@ -55,6 +55,9 @@ Get the events manager.
 public getEventsManager(): ?\Phalcon\Contracts\Events\Manager
 ```
 
+Falls back to the default DI service. Null means no manager was set and
+no default DI exists; `fire()` reports that case as an exception.
+
 ***
 ### getEventsPrefix
 

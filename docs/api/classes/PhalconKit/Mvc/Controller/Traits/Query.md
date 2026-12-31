@@ -144,7 +144,7 @@ Currently disabled by design.
 Find records in the database using the specified criteria.
 
 ```php
-public find(array|null $find = null): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable
+public find(array|null $find = null): \Phalcon\Mvc\Model\ResultsetInterface&\Traversable<mixed,mixed>
 ```
 
 **Parameters:**

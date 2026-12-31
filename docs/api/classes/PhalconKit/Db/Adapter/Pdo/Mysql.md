@@ -11,16 +11,16 @@
 Overrides the executePrepared method to rewrite duplicate placeholders.
 
 ```php
-public executePrepared(\PDOStatement $statement, array $placeholders, array $dataTypes = []): \PDOStatement
+public executePrepared(\PDOStatement<mixed> $statement, array $placeholders, array $dataTypes = []): \PDOStatement<mixed>
 ```
 
 **Parameters:**
 
-| Parameter       | Type              | Description                 |
-|-----------------|-------------------|-----------------------------|
-| `$statement`    | **\PDOStatement** | The original PDO statement. |
-| `$placeholders` | **array**         | An array of bind values.    |
-| `$dataTypes`    | **array**         | An array of bind types.     |
+| Parameter       | Type                     | Description                 |
+|-----------------|--------------------------|-----------------------------|
+| `$statement`    | **\PDOStatement<mixed>** | The original PDO statement. |
+| `$placeholders` | **array**                | An array of bind values.    |
+| `$dataTypes`    | **array**                | An array of bind types.     |
 
 ***
 

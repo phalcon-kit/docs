@@ -35,6 +35,9 @@ Optional provider-local config reference for custom subclasses.
 protected \PhalconKit\Config\ConfigInterface $config
 ```
 
+Core never assigns it, and its type cannot change without breaking
+subclasses that redeclare it.
+
 ***
 
 ## Methods

@@ -43,5 +43,7 @@ Total row count reported by the database.
 When the default DI, models manager, or database
 service cannot be resolved through the PhalconKit DI contract.
 - [`ServiceException`](../../../Exception/ServiceException.md)
+When the database returns no result object.
+- [`RuntimeException`](../../../Exception/RuntimeException.md)
 
 ***

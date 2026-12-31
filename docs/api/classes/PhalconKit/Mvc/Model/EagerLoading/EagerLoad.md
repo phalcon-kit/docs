@@ -136,6 +136,27 @@ of relying on assertions that may be disabled.
 
 ***
 
+### requireModel
+
+Relation queries must return full models, which nested loads need.
+
+```php
+private requireModel(mixed $record): \Phalcon\Mvc\ModelInterface&\Phalcon\Mvc\EntityInterface
+```
+
+**Parameters:**
+
+| Parameter | Type      | Description |
+|-----------|-----------|-------------|
+| `$record` | **mixed** |             |
+
+**Throws:**
+
+When a query returned another kind of row.
+- [`RuntimeException`](../../../Exception/RuntimeException.md)
+
+***
+
 ### isSingleRelation
 
 ```php

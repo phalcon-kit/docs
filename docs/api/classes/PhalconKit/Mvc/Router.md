@@ -79,6 +79,11 @@ registered during construction.    |
 | `$config`        | **\PhalconKit\Config\ConfigInterface\|null** | Optional config service. When omitted
 the default DI `config` service is used. |
 
+**Throws:**
+
+When no config is given and no default DI exists.
+- [`ServiceException`](../Exception/ServiceException.md)
+
 ***
 
 ### defaultRoutes

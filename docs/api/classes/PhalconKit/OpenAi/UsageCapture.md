@@ -127,7 +127,7 @@ the response ID in the requested path. No network or body reads occur here.
 ### captureJson
 
 ```php
-private captureJson(string $json, ?string $expectedId, array<string,true>& $seen): void
+private captureJson(string $json, ?string $expectedId, array<string,bool>& $seen): void
 ```
 
 **Parameters:**
@@ -136,7 +136,7 @@ private captureJson(string $json, ?string $expectedId, array<string,true>& $seen
 |---------------|------------------------|-------------|
 | `$json`       | **string**             |             |
 | `$expectedId` | **?string**            |             |
-| `$seen`       | **array<string,true>** |             |
+| `$seen`       | **array<string,bool>** |             |
 
 ***
 

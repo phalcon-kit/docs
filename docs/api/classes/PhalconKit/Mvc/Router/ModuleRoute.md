@@ -51,6 +51,11 @@ paths. PhalconKit expects at least `module` in normal module usage. |
 | `$locale`   | **list<string>**                      | Locale prefixes to register.                                                             |
 | `$hostname` | **string\|null**                      | Optional hostname constraint.                                                            |
 
+**Throws:**
+
+When neither a module nor a hostname is given.
+- [`InvalidArgumentException`](../../Exception/InvalidArgumentException.md)
+
 ***
 
 ### initialize
