@@ -307,6 +307,11 @@ Add uniqueness validation for the specified field(s)
 public addUniquenessValidation(\PhalconKit\Filter\Validation $validator, string|array $field, bool $allowEmpty = true): \PhalconKit\Filter\Validation
 ```
 
+Several fields are checked together as one composite key. The check is
+skipped only when one of them is null, as in a composite unique index;
+`0`, `'0'`, `false`, and `''` are values and are compared. A single field
+is not checked when it is empty, which includes zero.
+
 **Parameters:**
 
 | Parameter     | Type                              | Description                                          |

@@ -738,6 +738,10 @@ setter may already have cleared the foreign-key attributes; otherwise
 those attributes stay unchanged. Keep the entry in Core's dirty cache
 while allowing the master record's normal save and transaction lifecycle.
 
+Only a `false` return rolls back here. An exception leaves the transaction
+open for `doSave()`, which rolls it back exactly once; rolling back before
+throwing would also undo a transaction the caller opened.
+
 **Parameters:**
 
 | Parameter     | Type                                                | Description                                                               |
@@ -761,6 +765,7 @@ protected postSaveRelatedRecords(\Phalcon\Db\Adapter\AdapterInterface $connectio
 
 Performs operations based on relationship types such as HAS_MANY, HAS_ONE, HAS_MANY_THROUGH, etc.
 Handles automatic deletion of missing related records and ensures correct binding and transaction management.
+As in preSaveRelatedRecords(), only a `false` return rolls back here; doSave() rolls back after an exception.
 
 NOTE: we need this, this behavior only happens:
 - in many-to-many nodes

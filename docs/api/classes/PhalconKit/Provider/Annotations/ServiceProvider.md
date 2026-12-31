@@ -5,6 +5,7 @@ Adapter configuration is read from `annotations.driver`,
 `annotations.default`, and `annotations.drivers.<driver>`. The memory
 adapter is used when no adapter is configured, matching Phalcon's lightweight
 default for applications that do not need persistent annotation caching.
+`annotations.default.reader` selects the docblock or the attributes reader.
 
 ***
 
@@ -42,6 +43,49 @@ public register(\PhalconKit\Di\DiInterface $di): void
 | Parameter | Type                           | Description |
 |-----------|--------------------------------|-------------|
 | `$di`     | **\PhalconKit\Di\DiInterface** |             |
+
+***
+
+### prepareDirectory
+
+Return the folder with the trailing separator the native adapter needs,
+because it joins the folder and the file name as they are.
+
+```php
+private static prepareDirectory(string $directory): string
+```
+
+* This method is **static**.
+**Parameters:**
+
+| Parameter    | Type       | Description |
+|--------------|------------|-------------|
+| `$directory` | **string** |             |
+
+**Throws:**
+
+When the folder cannot be created.
+- [`ConfigurationException`](../../Exception/ConfigurationException.md)
+
+***
+
+### createReader
+
+```php
+private static createReader(mixed $reader): \Phalcon\Annotations\ReaderInterface
+```
+
+* This method is **static**.
+**Parameters:**
+
+| Parameter | Type      | Description |
+|-----------|-----------|-------------|
+| `$reader` | **mixed** |             |
+
+**Throws:**
+
+When the configured class is not an annotations reader.
+- [`ConfigurationException`](../../Exception/ConfigurationException.md)
 
 ***
 

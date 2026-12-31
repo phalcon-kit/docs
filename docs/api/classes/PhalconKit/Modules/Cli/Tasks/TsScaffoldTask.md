@@ -1,10 +1,10 @@
 
-Base class for PhalconKit CLI tasks.
+Generates a TypeScript folder of models, interfaces, and services from the database schema.
 
-Extend this class for framework/application CLI tasks that need Phalcon's
-native task lifecycle plus PhalconKit injectable service annotations. The
-class does not add task behavior itself; action methods remain normal
-Phalcon CLI task methods.
+Generated models and services extend `AbstractModel` and `AbstractService`.
+These two base files belong to the application: they are created when missing
+and never overwritten, even with `--force`, so shared behavior such as HTTP
+calls and authentication can be added there.
 
 ***
 
@@ -79,8 +79,73 @@ public getDefinitionsAction(string $name): array
 
 ### generateExportsAction
 
+Export every TypeScript file of the `--directory` folder from its `index.ts`.
+
 ```php
-public generateExportsAction(): array
+public generateExportsAction(): array{exports: list<string>, filePath: string, saved: bool}
+```
+
+Only files that export a symbol with their own name are listed, which leaves
+out tests, declaration files, and helpers. Exports missing from an existing
+index are appended, so lines added by the application are kept; `--force`
+rewrites the file. Interfaces use `export type`, which compilers that
+transpile files one by one require; the `export` lines that earlier versions
+wrote for them are corrected.
+
+**Return Value:**
+
+`saved` is
+false when the index is already up to date.
+
+**Throws:**
+
+If a file cannot be read or the index cannot be written.
+- [`RuntimeException`](../../../Exception/RuntimeException.md)
+
+***
+
+### getExportKeyword
+
+Keyword that exports the symbol named like its file, or null when the file has no such export.
+
+```php
+private getExportKeyword(string $name, string $source): ?string
+```
+
+**Parameters:**
+
+| Parameter | Type       | Description |
+|-----------|------------|-------------|
+| `$name`   | **string** |             |
+| `$source` | **string** |             |
+
+***
+
+### readFile
+
+```php
+private readFile(string $file): string
+```
+
+**Parameters:**
+
+| Parameter | Type       | Description |
+|-----------|------------|-------------|
+| `$file`   | **string** |             |
+
+**Throws:**
+
+If the file cannot be read.
+- [`RuntimeException`](../../../Exception/RuntimeException.md)
+
+***
+
+### getDirectory
+
+Folder selected with `--directory`, with a trailing slash; defaults to `$path`.
+
+```php
+private getDirectory(): string
 ```
 
 ***
@@ -105,6 +170,29 @@ public appendExport(array $definitions, array& $exports): void
 |----------------|-----------|-------------|
 | `$definitions` | **array** |             |
 | `$exports`     | **array** |             |
+
+***
+
+### createBaseModelOutput
+
+Creates the base class that every generated model extends.
+
+```php
+public createBaseModelOutput(): string
+```
+
+***
+
+### createBaseServiceOutput
+
+Creates the base class that every generated service extends.
+
+```php
+public createBaseServiceOutput(): string
+```
+
+It describes the endpoint and builds its URLs. Sending requests is left to
+the application, which chooses its HTTP client and authentication.
 
 ***
 
@@ -368,6 +456,9 @@ public getModelNameFromClassName(string $className): string
 
 ### saveFile
 
+Write a file, creating its folder. An existing file is replaced only once
+the new content is completely written.
+
 ```php
 public saveFile(string $file, string $text, bool $force = false): bool
 ```
@@ -379,6 +470,15 @@ public saveFile(string $file, string $text, bool $force = false): bool
 | `$file`   | **string** |             |
 | `$text`   | **string** |             |
 | `$force`  | **bool**   |             |
+
+**Return Value:**
+
+False when the file exists and `$force` is false.
+
+**Throws:**
+
+If the file cannot be written.
+- [`RuntimeException`](../../../Exception/RuntimeException.md)
 
 ***
 

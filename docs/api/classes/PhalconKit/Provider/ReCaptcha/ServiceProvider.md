@@ -40,6 +40,8 @@ public register(\PhalconKit\Di\DiInterface $di): void
 `reCaptcha.secret` must be a non-empty string; the string `"0"` is valid.
 A custom `reCaptcha.requestMethod` must implement ReCaptcha's typed
 RequestMethod interface. Resolving the service validates its options.
+The expected hostname, APK package name, and action are only checked when
+they are configured; `null` and an empty string both mean "not configured".
 
 **Parameters:**
 

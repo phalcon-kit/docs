@@ -492,6 +492,11 @@ Add uniqueness validation for the specified field(s)
 public addUniquenessValidation(\PhalconKit\Filter\Validation $validator, string|array $field, bool $allowEmpty = true): \PhalconKit\Filter\Validation
 ```
 
+Several fields are checked together as one composite key. The check is
+skipped only when one of them is null, as in a composite unique index;
+`0`, `'0'`, `false`, and `''` are values and are compared. A single field
+is not checked when it is empty, which includes zero.
+
 **Parameters:**
 
 | Parameter     | Type                              | Description                                          |
@@ -2422,6 +2427,10 @@ setter may already have cleared the foreign-key attributes; otherwise
 those attributes stay unchanged. Keep the entry in Core's dirty cache
 while allowing the master record's normal save and transaction lifecycle.
 
+Only a `false` return rolls back here. An exception leaves the transaction
+open for `doSave()`, which rolls it back exactly once; rolling back before
+throwing would also undo a transaction the caller opened.
+
 **Parameters:**
 
 | Parameter     | Type                                                | Description                                                               |
@@ -2446,6 +2455,7 @@ protected postSaveRelatedRecords(\Phalcon\Db\Adapter\AdapterInterface $connectio
 
 Performs operations based on relationship types such as HAS_MANY, HAS_ONE, HAS_MANY_THROUGH, etc.
 Handles automatic deletion of missing related records and ensures correct binding and transaction management.
+As in preSaveRelatedRecords(), only a `false` return rolls back here; doSave() rolls back after an exception.
 
 NOTE: we need this, this behavior only happens:
 - in many-to-many nodes
@@ -4524,6 +4534,8 @@ public static setup(array<string,mixed>|null $options = null): void
 Core enables castLastInsertIdToInt and castOnHydrate, and disables
 notNullValidations for compatibility with generated-model validators. The
 remaining defaults are listed in the implementation below. Caller options win.
+phqlLiterals follows the `phalcon.orm.enable_literals` ini value, because the
+PHQL parser gives this setting priority over the ini file since Phalcon 5.24.
 Each initialize() call reapplies these defaults plus the model's setup options;
 these settings are not isolated per model or per request in persistent workers.
 
